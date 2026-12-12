@@ -155,6 +155,57 @@
     });
   }
 
+  var carousel = document.querySelector("[data-carousel]");
+
+  if (carousel) {
+    var track = carousel.querySelector(".carousel-track");
+    var prevBtn = carousel.querySelector("[data-carousel-prev]");
+    var nextBtn = carousel.querySelector("[data-carousel-next]");
+    var status = carousel.querySelector(".carousel-status");
+    var slides = track.querySelectorAll(".carousel-card");
+
+    function slideStep() {
+      var card = slides[0];
+      if (!card) {
+        return track.clientWidth;
+      }
+      var styles = window.getComputedStyle(track);
+      var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function updateCarousel() {
+      var max = track.scrollWidth - track.clientWidth;
+      var index = Math.round(track.scrollLeft / slideStep());
+      if (index < 0) {
+        index = 0;
+      }
+      if (index > slides.length - 1) {
+        index = slides.length - 1;
+      }
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= max - 4;
+      status.textContent = (index + 1) + " из " + slides.length;
+    }
+
+    function moveCarousel(direction) {
+      track.scrollBy({
+        left: direction * slideStep(),
+        behavior: reduceMotion.matches ? "auto" : "smooth"
+      });
+    }
+
+    prevBtn.addEventListener("click", function () {
+      moveCarousel(-1);
+    });
+    nextBtn.addEventListener("click", function () {
+      moveCarousel(1);
+    });
+    track.addEventListener("scroll", updateCarousel, { passive: true });
+    window.addEventListener("resize", updateCarousel);
+    updateCarousel();
+  }
+
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();

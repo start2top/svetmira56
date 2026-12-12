@@ -76,52 +76,52 @@
           <p class="section-lead">Вы здесь впервые? Воскресенье у нас простое, тёплое и сосредоточено на Иисусе.</p>
         </div>
 
-        <div class="steps-grid">
-          <article class="card reveal">
-            <div class="card-body">
-              <h3>Чего ожидать</h3>
-              <ul class="expect-list">
-                <li>Вас встретят у двери, а до начала будет кофе</li>
-                <li>Пение, молитва и проповедь по Библии</li>
-                <li>Забота о детях во время проповеди</li>
-                <li>Около часа вместе, а потом можно остаться и поговорить</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-body">
-              <h3>Расписание</h3>
-              <ul class="schedule">
-                <li>
-                  <span class="when">Воскресенье</span>
-                  <span class="what"><time datetime="11:00">11:00</time> Богослужение</span>
-                </li>
-                <li>
-                  <span class="when">Среда</span>
-                  <span class="what"><time datetime="19:30">19:30</time> Домашняя группа</span>
-                </li>
-                <li>
-                  <span class="when">Четверг</span>
-                  <span class="what"><time datetime="20:00">20:00</time> Школа Христа</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-media">
-              <div class="media media-grove">
-                <span class="media-label">Ин. 15</span>
-              </div>
-            </div>
-            <div class="card-body">
+        <div class="steps-bento">
+          <article class="story story-feature reveal">
+            <img src="assets/images/timeship-painting.jpg" alt="Иисус сидит на камнях в пустыне" width="1200" height="900" decoding="async">
+            <div class="story-copy">
               <p class="meta"><time datetime="2026-12-06">6 декабря 2026</time></p>
-              <h3>Последняя проповедь</h3>
-              <p>«Пребудьте во Мне». Слова Иисуса друзьям и о том, что значит оставаться близко к Нему.</p>
-              <a class="link" href="#resources">Смотреть в «Ресурсах»</a>
+              <h3>Блог</h3>
+              <p>Проповеди, заметки и новости церкви</p>
+              <a class="link link-light" href="posts.html">Перейти к записям</a>
             </div>
           </article>
+
+          <div class="steps-side">
+            <article class="story story-note reveal">
+              <img src="assets/images/cross.jpg" alt="Три креста на закате" width="900" height="700" loading="lazy" decoding="async">
+              <div class="story-copy">
+                <h3>Чего ожидать</h3>
+                <ul class="expect-list">
+                  <li>Вас встретят у двери, а до начала будет кофе</li>
+                  <li>Пение, молитва и проповедь по Библии</li>
+                  <li>Забота о детях во время проповеди</li>
+                  <li>Около часа вместе, а потом можно остаться и поговорить</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="story story-note reveal">
+              <img src="assets/images/cross-and-prayer.jpg" alt="Человек молится на коленях у креста на закате" width="900" height="700" loading="lazy" decoding="async">
+              <div class="story-copy">
+                <h3>Расписание</h3>
+                <ul class="schedule">
+                  <li>
+                    <span class="when">Воскресенье</span>
+                    <span class="what"><time datetime="11:00">11:00</time> Богослужение</span>
+                  </li>
+                  <li>
+                    <span class="when">Среда</span>
+                    <span class="what"><time datetime="19:30">19:30</time> Домашняя группа</span>
+                  </li>
+                  <li>
+                    <span class="when">Четверг</span>
+                    <span class="what"><time datetime="20:00">20:00</time> Школа Христа</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -139,58 +139,52 @@
           <p class="section-lead">Дальше — вместе. Группа, изучение Писания или ближайшая встреча: здесь легко найти своё место и расти.</p>
         </div>
 
-        <div class="card-grid">
-          <article class="card reveal">
-            <div class="card-media">
-              <div class="media media-moss">
-                <span class="media-label">Группа</span>
+        <div class="carousel" data-carousel>
+          <div class="carousel-bar">
+            <p class="carousel-status" aria-live="polite">1 из 4</p>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Предыдущая карточка">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg>
+              </button>
+              <button class="carousel-btn" type="button" data-carousel-next aria-label="Следующая карточка">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="carousel-track" tabindex="0" aria-label="Группы и встречи">
+            <article class="card carousel-card">
+              <img src="assets/images/praying-woman.jpg" alt="Девушка молится, положив руки на открытую Библию" width="800" height="1000" loading="lazy" decoding="async">
+              <div class="card-body">
+                <p class="meta">По средам, в 19:30</p>
+                <h3>Домашние группы</h3>
+                <p>Гостиная, общий ужин и открытая Библия. В небольшом кругу проще всего быть собой.</p>
               </div>
-            </div>
-            <div class="card-body">
-              <p class="meta">По средам, в 19:30</p>
-              <h3>Домашние группы</h3>
-              <p>Гостиная, общий ужин и открытая Библия. В небольшом кругу проще всего быть собой.</p>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-media">
-              <div class="media media-dawn">
-                <span class="media-label">Группа</span>
+            </article>
+            <article class="card carousel-card">
+              <img src="assets/images/merandadevan-Jesus.jpg" alt="Человек читает свиток, сидя на горе на закате" width="1200" height="700" loading="lazy" decoding="async">
+              <div class="card-body">
+                <p class="meta">По вторникам, в 18:30</p>
+                <h3>Изучение Библии</h3>
+                <p>Берём одну главу за раз и оставляем место для вопросов. Готовиться заранее не нужно.</p>
               </div>
-            </div>
-            <div class="card-body">
-              <p class="meta">По вторникам, в 18:30</p>
-              <h3>Изучение Библии</h3>
-              <p>Берём одну главу за раз и оставляем место для вопросов. Готовиться заранее не нужно.</p>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-media">
-              <div class="media media-deep">
-                <span class="media-label">Событие</span>
+            </article>
+            <article class="card carousel-card">
+              <img src="assets/images/emmanuelmendez-Jesus.png" alt="Силуэт человека, несущего крест на закате" width="900" height="700" loading="lazy" decoding="async">
+              <div class="card-body">
+                <p class="meta"><time datetime="2026-12-20">Воскресенье, 20 декабря</time></p>
+                <h3>Гимны после богослужения</h3>
+                <p>Останьтесь после служения на какао, рождественские гимны и короткое чтение из Евангелия от Луки.</p>
               </div>
-            </div>
-            <div class="card-body">
-              <p class="meta"><time datetime="2026-12-20">Воскресенье, 20 декабря</time></p>
-              <h3>Гимны после богослужения</h3>
-              <p>Останьтесь после служения на какао, рождественские гимны и короткое чтение из Евангелия от Луки.</p>
-            </div>
-          </article>
-
-          <article class="card reveal">
-            <div class="card-media">
-              <div class="media media-grove">
-                <span class="media-label">Событие</span>
+            </article>
+            <article class="card carousel-card">
+              <img src="assets/images/praying-man.jpg" alt="Мужчина молится на коленях в лучах солнца" width="800" height="1100" loading="lazy" decoding="async">
+              <div class="card-body">
+                <p class="meta"><time datetime="2027-01-06T18:30">Среда, 6 января, 18:30</time></p>
+                <h3>Вечер молитвы</h3>
+                <p>Неспешный час совместной молитвы в начале нового года.</p>
               </div>
-            </div>
-            <div class="card-body">
-              <p class="meta"><time datetime="2027-01-06T18:30">Среда, 6 января, 18:30</time></p>
-              <h3>Вечер молитвы</h3>
-              <p>Неспешный час совместной молитвы в начале нового года.</p>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </section>
