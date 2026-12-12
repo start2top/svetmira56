@@ -47,11 +47,17 @@
       }
     });
 
-    desktopNav.addEventListener("change", function (event) {
+    function onDesktopNav(event) {
       if (event.matches) {
         setMenu(false);
       }
-    });
+    }
+
+    if (desktopNav.addEventListener) {
+      desktopNav.addEventListener("change", onDesktopNav);
+    } else if (desktopNav.addListener) {
+      desktopNav.addListener(onDesktopNav);
+    }
   }
 
   onScroll();
@@ -117,7 +123,11 @@
       if (!target.hasAttribute("tabindex")) {
         target.setAttribute("tabindex", "-1");
       }
-      target.focus({ preventScroll: true });
+      try {
+        target.focus({ preventScroll: true });
+      } catch (error) {
+        target.focus();
+      }
     }
 
     clearHash();
@@ -277,6 +287,39 @@
 
     track.addEventListener("pointerup", endDrag);
     track.addEventListener("pointercancel", endDrag);
+  }
+
+  var heroVideo = document.querySelector(".hero-video");
+
+  if (heroVideo && !reduceMotion.matches) {
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var saveData = connection && connection.saveData;
+    var slowNetwork = connection && (connection.effectiveType === "slow-2g" || connection.effectiveType === "2g");
+
+    if (!saveData && !slowNetwork) {
+      function startHeroVideo() {
+        var source = heroVideo.querySelector("source");
+        var src = source && source.getAttribute("data-src");
+
+        if (!src) {
+          return;
+        }
+
+        source.setAttribute("src", src);
+        source.removeAttribute("data-src");
+        heroVideo.load();
+        var playPromise = heroVideo.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch(function () {});
+        }
+      }
+
+      if (document.readyState === "complete") {
+        startHeroVideo();
+      } else {
+        window.addEventListener("load", startHeroVideo);
+      }
+    }
   }
 
   if (form) {

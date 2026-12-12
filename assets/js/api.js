@@ -22,6 +22,8 @@ const API = (() => {
         excerpt: post.excerpt,
         image: post.image,
         imageAlt: post.imageAlt,
+        imageWidth: post.imageWidth,
+        imageHeight: post.imageHeight,
         content: post.content
       })));
     },

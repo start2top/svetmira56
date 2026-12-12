@@ -46,10 +46,16 @@
       return;
     }
 
-    list.innerHTML = posts.map(function (post) {
-      var image = post.image
-        ? "<img src=\"" + escapeText(post.image) + "\" alt=\"" + escapeText(post.imageAlt || "") + "\">"
-        : "";
+    list.innerHTML = posts.map(function (post, index) {
+      var image = "";
+      if (post.image) {
+        image = "<img src=\"" + escapeText(post.image) + "\" alt=\"" + escapeText(post.imageAlt || "") + "\"" +
+          (post.imageWidth ? " width=\"" + escapeText(post.imageWidth) + "\"" : "") +
+          (post.imageHeight ? " height=\"" + escapeText(post.imageHeight) + "\"" : "") +
+          " decoding=\"async\"" +
+          (index === 0 ? " fetchpriority=\"high\"" : " loading=\"lazy\" fetchpriority=\"low\"") +
+          ">";
+      }
       var preview = previewText(post.content);
       return "<li><a class=\"post-card\" href=\"post.html?id=" + encodeURIComponent(post.id) + "\">" +
         "<h2>" + escapeText(post.title) + "</h2>" +
