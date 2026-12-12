@@ -49,6 +49,11 @@
         </video>
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+          <path fill="#D2E8C8" d="M0,48 C180,24 340,70 520,44 C700,18 820,70 1000,46 C1180,22 1320,78 1440,42 L1440,100 L0,100 Z"/>
+        </svg>
+      </div>
 
       <div class="container hero-content">
         <div class="hero-copy reveal">
@@ -62,12 +67,6 @@
         </div>
       </div>
     </section>
-
-    <div class="wave-divider wave-to-light" aria-hidden="true">
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
-        <path fill="#2B4827" d="M0,0 H1440 V42 C1320,78 1180,22 1000,46 C820,70 700,18 520,44 C340,70 180,24 0,48 Z"/>
-      </svg>
-    </div>
 
     <section id="first-steps" class="band band-light" aria-labelledby="first-steps-title">
       <div class="container">
@@ -141,18 +140,12 @@
         </div>
 
         <div class="carousel" data-carousel>
-          <div class="carousel-bar">
-            <p class="carousel-status" aria-live="polite">1 из 4</p>
-            <div class="carousel-controls">
-              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Предыдущая карточка">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg>
-              </button>
-              <button class="carousel-btn" type="button" data-carousel-next aria-label="Следующая карточка">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="carousel-track" tabindex="0" aria-label="Группы и встречи">
+          <p class="sr-only carousel-status" aria-live="polite">1 из 4</p>
+          <div class="carousel-stage">
+            <button class="carousel-btn carousel-btn-prev" type="button" data-carousel-prev aria-label="Предыдущая карточка">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <div class="carousel-track" tabindex="0" aria-label="Группы и встречи">
             <article class="card carousel-card">
               <img src="assets/images/praying-woman.jpg" alt="Девушка молится, положив руки на открытую Библию" width="800" height="1000" loading="lazy" decoding="async">
               <div class="card-body">
@@ -185,6 +178,16 @@
                 <p>Неспешный час совместной молитвы в начале нового года.</p>
               </div>
             </article>
+            </div>
+            <button class="carousel-btn carousel-btn-next" type="button" data-carousel-next aria-label="Следующая карточка">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="carousel-dots">
+            <button class="carousel-dot is-active" type="button" aria-label="Домашние группы" aria-current="true"></button>
+            <button class="carousel-dot" type="button" aria-label="Изучение Библии"></button>
+            <button class="carousel-dot" type="button" aria-label="Гимны после богослужения"></button>
+            <button class="carousel-dot" type="button" aria-label="Вечер молитвы"></button>
           </div>
         </div>
       </div>

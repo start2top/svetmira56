@@ -161,6 +161,7 @@
     var nextBtn = carousel.querySelector("[data-carousel-next]");
     var status = carousel.querySelector(".carousel-status");
     var slides = track.querySelectorAll(".carousel-card");
+    var dots = carousel.querySelectorAll(".carousel-dot");
 
     function slideStep() {
       var card = slides[0];
@@ -184,6 +185,18 @@
       prevBtn.disabled = track.scrollLeft <= 4;
       nextBtn.disabled = track.scrollLeft >= max - 4;
       status.textContent = (index + 1) + " из " + slides.length;
+      slides.forEach(function (slide, slideIndex) {
+        slide.classList.toggle("is-active", slideIndex === index);
+      });
+      dots.forEach(function (dot, dotIndex) {
+        var active = dotIndex === index;
+        dot.classList.toggle("is-active", active);
+        if (active) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
+      });
     }
 
     function moveCarousel(direction) {
@@ -199,9 +212,71 @@
     nextBtn.addEventListener("click", function () {
       moveCarousel(1);
     });
+    dots.forEach(function (dot, dotIndex) {
+      dot.addEventListener("click", function () {
+        track.scrollTo({
+          left: dotIndex * slideStep(),
+          behavior: reduceMotion.matches ? "auto" : "smooth"
+        });
+      });
+    });
     track.addEventListener("scroll", updateCarousel, { passive: true });
     window.addEventListener("resize", updateCarousel);
     updateCarousel();
+
+    var drag = { active: false, startX: 0, scrollLeft: 0, moved: false };
+
+    track.querySelectorAll("img").forEach(function (img) {
+      img.draggable = false;
+    });
+
+    track.addEventListener("pointerdown", function (event) {
+      if (event.pointerType !== "mouse" || event.button !== 0) {
+        return;
+      }
+      drag.active = true;
+      drag.moved = false;
+      drag.startX = event.clientX;
+      drag.scrollLeft = track.scrollLeft;
+      track.classList.add("is-dragging");
+      track.setPointerCapture(event.pointerId);
+    });
+
+    track.addEventListener("pointermove", function (event) {
+      if (!drag.active) {
+        return;
+      }
+      var delta = event.clientX - drag.startX;
+      if (Math.abs(delta) > 4) {
+        drag.moved = true;
+      }
+      track.scrollLeft = drag.scrollLeft - delta;
+    });
+
+    function endDrag() {
+      if (!drag.active) {
+        return;
+      }
+      drag.active = false;
+      track.classList.remove("is-dragging");
+      if (!drag.moved) {
+        return;
+      }
+      var index = Math.round(track.scrollLeft / slideStep());
+      if (index < 0) {
+        index = 0;
+      }
+      if (index > slides.length - 1) {
+        index = slides.length - 1;
+      }
+      track.scrollTo({
+        left: index * slideStep(),
+        behavior: reduceMotion.matches ? "auto" : "smooth"
+      });
+    }
+
+    track.addEventListener("pointerup", endDrag);
+    track.addEventListener("pointercancel", endDrag);
   }
 
   if (form) {

@@ -1073,7 +1073,7 @@ section[tabindex="-1"]:focus {
   min-height: min(calc(100svh - 80px), 820px);
   padding: 120px 0 140px;
   overflow: hidden;
-  background: linear-gradient(145deg, var(--primary-green) 0%, var(--footer-dark-green) 100%);
+  background: #1a1a1a;
   color: var(--text-on-dark);
 }
 
@@ -1097,9 +1097,23 @@ section[tabindex="-1"]:focus {
 
 .hero-overlay {
   z-index: -1;
-  background:
-    linear-gradient(to bottom, rgba(43, 72, 39, 0) 58%, #2B4827 90%),
-    linear-gradient(90deg, rgba(43, 72, 39, 0.82) 0%, rgba(43, 72, 39, 0.48) 58%, rgba(43, 72, 39, 0.28) 100%);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.hero-wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  z-index: 2;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.hero-wave svg {
+  display: block;
+  width: 100%;
+  height: 96px;
 }
 
 .hero-content {
@@ -1147,9 +1161,8 @@ section[tabindex="-1"]:focus {
     padding: 96px 0 112px;
   }
 
-  .hero-overlay {
-    background:
-      linear-gradient(to bottom, rgba(43, 72, 39, 0.4) 0%, rgba(43, 72, 39, 0.72) 52%, #2B4827 88%);
+  .hero-wave svg {
+    height: 64px;
   }
 }
 
@@ -1340,56 +1353,65 @@ section[tabindex="-1"]:focus {
   padding: 22px 22px 24px;
 }
 
-.carousel-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.carousel-status {
-  color: var(--primary-green);
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-.carousel-controls {
-  display: flex;
-  gap: 8px;
+.carousel-stage {
+  position: relative;
 }
 
 .carousel-btn {
+  position: absolute;
+  top: 118px;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   padding: 0;
-  border: 1px solid rgba(63, 104, 59, 0.25);
+  border: 0;
   border-radius: 50%;
-  background: var(--base-white);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--accent-dark-green);
+  box-shadow: 0 8px 24px rgba(26, 46, 24, 0.16);
   cursor: pointer;
 }
 
+.carousel-btn-prev {
+  left: 12px;
+}
+
+.carousel-btn-next {
+  right: 12px;
+}
+
 .carousel-btn:hover {
-  background: var(--accent-light-green);
+  background: var(--base-white);
+  color: var(--hover-green);
 }
 
 .carousel-btn:disabled {
-  opacity: 0.4;
-  cursor: default;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .carousel-track {
   display: flex;
-  gap: 20px;
+  gap: 18px;
+  cursor: grab;
   overflow-x: auto;
+  user-select: none;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 12px;
+  padding: 8px 4px 20px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.carousel-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 .carousel-track::-webkit-scrollbar {
@@ -1398,20 +1420,51 @@ section[tabindex="-1"]:focus {
 
 .carousel-card {
   display: flex;
-  flex: 0 0 min(420px, 86%);
+  flex: 0 0 min(380px, 84%);
   flex-direction: column;
   scroll-snap-align: start;
   overflow: hidden;
+  border-radius: 24px;
+  opacity: 0.62;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carousel-card.is-active {
+  opacity: 1;
 }
 
 .carousel-card img {
   width: 100%;
-  height: 240px;
+  height: 280px;
   object-fit: cover;
 }
 
 .carousel-card .card-body {
-  padding: 22px 22px 26px;
+  padding: 20px 22px 24px;
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(63, 104, 59, 0.28);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.carousel-dot.is-active {
+  width: 28px;
+  background: var(--accent-dark-green);
 }
 
 @media (min-width: 860px) {
@@ -1425,13 +1478,21 @@ section[tabindex="-1"]:focus {
   }
 
   .carousel-card {
-    flex-basis: calc(50% - 10px);
+    flex-basis: calc(50% - 9px);
   }
 }
 
 @media (min-width: 1100px) {
   .carousel-card {
-    flex-basis: calc(42% - 10px);
+    flex-basis: calc(46% - 9px);
+  }
+
+  .carousel-btn-prev {
+    left: -6px;
+  }
+
+  .carousel-btn-next {
+    right: -6px;
   }
 }
 
@@ -1452,6 +1513,11 @@ section[tabindex="-1"]:focus {
 @media (prefers-reduced-motion: reduce) {
   .carousel-track {
     scroll-behavior: auto;
+  }
+
+  .carousel-card,
+  .carousel-dot {
+    transition: none;
   }
 }
 
