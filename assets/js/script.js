@@ -63,6 +63,40 @@
     }
   }
 
+  function smoothScrollTo(target) {
+    var headerOffset = 90;
+    var start = window.scrollY || window.pageYOffset;
+    var end = target.getBoundingClientRect().top + start - headerOffset;
+    var distance = end - start;
+
+    if (reduceMotion.matches || Math.abs(distance) < 2) {
+      window.scrollTo({ top: end, behavior: "auto" });
+      return;
+    }
+
+    var duration = Math.min(1000, Math.max(500, Math.abs(distance) * 0.4));
+    var startTime = null;
+
+    function step(now) {
+      if (startTime === null) {
+        startTime = now;
+      }
+
+      var progress = Math.min(1, (now - startTime) / duration);
+      var eased = progress < 0.5
+        ? 4 * progress * progress * progress
+        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+      window.scrollTo({ top: start + distance * eased, behavior: "auto" });
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    }
+
+    window.requestAnimationFrame(step);
+  }
+
   document.addEventListener("click", function (event) {
     var link = event.target.closest('a[href^="#"]');
 
@@ -79,7 +113,7 @@
 
     event.preventDefault();
     setMenu(false);
-    target.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
+    smoothScrollTo(target);
 
     if (event.detail === 0) {
       if (!target.hasAttribute("tabindex")) {
