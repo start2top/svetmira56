@@ -1099,6 +1099,7 @@ section[tabindex="-1"]:focus {
 
 .hero-media {
   z-index: -2;
+  background: #1a1a1a url("../images/poster.png") center / cover no-repeat;
 }
 
 .hero-video {
