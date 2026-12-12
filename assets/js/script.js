@@ -74,7 +74,7 @@
       return;
     }
 
-    var duration = Math.min(1000, Math.max(500, Math.abs(distance) * 0.4));
+    var duration = Math.min(420, Math.max(180, Math.abs(distance) * 0.22));
     var startTime = null;
 
     function step(now) {
@@ -83,9 +83,7 @@
       }
 
       var progress = Math.min(1, (now - startTime) / duration);
-      var eased = progress < 0.5
-        ? 4 * progress * progress * progress
-        : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+      var eased = 1 - Math.pow(1 - progress, 3);
 
       window.scrollTo({ top: start + distance * eased, behavior: "auto" });
 
