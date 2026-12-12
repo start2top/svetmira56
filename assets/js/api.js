@@ -19,7 +19,10 @@ const API = (() => {
         id: post.id,
         title: post.title,
         date: post.date,
-        excerpt: post.excerpt
+        excerpt: post.excerpt,
+        image: post.image,
+        imageAlt: post.imageAlt,
+        content: post.content
       })));
     },
 

@@ -15,6 +15,19 @@
       .replace(/"/g, "&quot;");
   }
 
+  function previewText(html) {
+    var text = String(html || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    var words = text.split(" ").filter(Boolean);
+    return {
+      text: words.slice(0, 6).join(" "),
+      truncated: words.length > 6
+    };
+  }
+
   function formatDate(iso) {
     var date = new Date(iso + "T00:00:00");
     if (Number.isNaN(date.getTime())) {
@@ -34,9 +47,17 @@
     }
 
     list.innerHTML = posts.map(function (post) {
-      return "<li><a href=\"post.html?id=" + encodeURIComponent(post.id) + "\">" +
-        escapeText(post.title) + "</a> — <time datetime=\"" + escapeText(post.date) + "\">" +
-        escapeText(formatDate(post.date)) + "</time><p>" + escapeText(post.excerpt) + "</p></li>";
+      var image = post.image
+        ? "<img src=\"" + escapeText(post.image) + "\" alt=\"" + escapeText(post.imageAlt || "") + "\">"
+        : "";
+      var preview = previewText(post.content);
+      return "<li><a class=\"post-card\" href=\"post.html?id=" + encodeURIComponent(post.id) + "\">" +
+        "<h2>" + escapeText(post.title) + "</h2>" +
+        "<time datetime=\"" + escapeText(post.date) + "\">" + escapeText(formatDate(post.date)) + "</time>" +
+        image +
+        "<p class=\"post-preview\">" + escapeText(preview.text) +
+        (preview.truncated ? " ......" : "") +
+        " <span class=\"post-more\">Читать далее</span></p></a></li>";
     }).join("");
   }).catch(function () {
     list.innerHTML = "<li>Не удалось загрузить записи. Обновите страницу.</li>";

@@ -64,6 +64,17 @@
     body.innerHTML = post.content;
 
     article.appendChild(header);
+
+    if (post.image) {
+      var figure = document.createElement("figure");
+      figure.className = "post-figure";
+      var image = document.createElement("img");
+      image.src = post.image;
+      image.alt = post.imageAlt || "";
+      figure.appendChild(image);
+      article.appendChild(figure);
+    }
+
     article.appendChild(body);
   }).catch(function () {
     document.title = "Ошибка | Церковь «Свет мира»";
