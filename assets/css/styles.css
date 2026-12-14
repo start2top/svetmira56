@@ -24,7 +24,7 @@
   --body-line-height: 1.6;
   --body-size: 1.125rem;
   --max-width: 1200px;
-  --section-padding: 100px 0;
+  --section-padding: 56px 0;
   --radius-button: 999px;
   --radius-card: 28px;
   --radius-image: 22px;
@@ -483,7 +483,7 @@ section[tabindex="-1"]:focus {
 
 .section-intro {
   max-width: 38rem;
-  margin-bottom: 48px;
+  margin-bottom: 28px;
 }
 
 .section-intro h2::after,
@@ -670,25 +670,31 @@ section[tabindex="-1"]:focus {
   font-weight: 700;
 }
 
+#contacts .section-intro {
+  margin-bottom: 16px;
+}
+
 .contacts-grid {
   align-items: stretch;
+  gap: 16px;
 }
 
 .contact-card {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 10px;
+  padding: 16px 20px;
 }
 
 .contact-list {
   display: grid;
-  gap: 20px;
+  gap: 8px;
 }
 
 .contact-list li {
   display: grid;
-  gap: 4px;
-  padding-bottom: 20px;
+  gap: 2px;
+  padding-bottom: 8px;
   border-bottom: 1px solid rgba(63, 104, 59, 0.16);
 }
 
@@ -708,7 +714,7 @@ section[tabindex="-1"]:focus {
 .contact-card address {
   font-style: normal;
   color: var(--primary-heading);
-  line-height: 1.6;
+  line-height: 1.35;
 }
 
 .address-name {
@@ -719,7 +725,7 @@ section[tabindex="-1"]:focus {
 .contact-link {
   justify-self: start;
   color: var(--primary-heading);
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -733,8 +739,8 @@ section[tabindex="-1"]:focus {
   align-items: center;
   justify-self: start;
   gap: 10px;
-  margin-top: 4px;
-  padding: 10px 18px 10px 14px;
+  margin-top: 0;
+  padding: 6px 14px 6px 10px;
   border-radius: var(--radius-button);
   background: linear-gradient(135deg, #4C9AFF 0%, #0077FF 55%, #0058D6 100%);
   color: #FFFFFF;
@@ -755,12 +761,13 @@ section[tabindex="-1"]:focus {
 }
 
 .contact-note {
-  margin-top: auto;
+  margin-top: 0;
+  line-height: 1.4;
 }
 
 .map-frame {
   overflow: hidden;
-  min-height: 420px;
+  min-height: 0;
   border-radius: var(--radius-image);
   background: var(--accent-light-green);
   box-shadow: var(--shadow-card);
@@ -770,7 +777,7 @@ section[tabindex="-1"]:focus {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 420px;
+  min-height: 0;
   border: 0;
 }
 
@@ -913,7 +920,7 @@ section[tabindex="-1"]:focus {
 
 @media (max-width: 700px) {
   :root {
-    --section-padding: 72px 0;
+    --section-padding: 40px 0;
   }
 
   h1 {
@@ -952,7 +959,7 @@ section[tabindex="-1"]:focus {
 
   .map-frame,
   .map-frame iframe {
-    min-height: 320px;
+    min-height: 200px;
   }
 
   .form-card .btn {
@@ -1143,6 +1150,27 @@ section[tabindex="-1"]:focus {
   border-radius: 32px;
 }
 
+#connect-form {
+  max-width: 480px;
+  padding: 20px;
+  gap: 12px;
+}
+
+#connect-form .form-row {
+  gap: 12px;
+}
+
+#connect-form .field input,
+#connect-form .field select,
+#connect-form .field textarea {
+  padding: 10px 12px;
+}
+
+#connect-form .field textarea {
+  height: 88px;
+  min-height: 0;
+}
+
 .about-card {
   background: transparent;
   box-shadow: none;
@@ -1187,7 +1215,7 @@ section[tabindex="-1"]:focus {
 
 .wave-divider svg {
   display: block;
-  height: 96px;
+  height: 64px;
 }
 
 @media (max-width: 899px) {
@@ -1199,7 +1227,7 @@ section[tabindex="-1"]:focus {
 @media (max-width: 700px) {
   .wave-divider svg {
     display: block;
-    height: 64px;
+    height: 44px;
   }
 
   .about-grid .about-card:first-child p {
