@@ -5,7 +5,6 @@
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector("#site-nav");
   var toggleLabel = toggle ? toggle.querySelector(".sr-only") : null;
-  var form = document.querySelector("#connect-form");
   var desktopNav = window.matchMedia("(min-width: 1241px)");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -101,7 +100,57 @@
     window.requestAnimationFrame(step);
   }
 
+  var connectModal = document.getElementById("connect-modal");
+
+  function openConnectModal(opener) {
+    if (!connectModal || typeof connectModal.showModal !== "function") {
+      return false;
+    }
+
+    var modalForm = connectModal.querySelector("[data-connect-form]");
+    var success = modalForm && modalForm.querySelector(".form-success");
+    if (modalForm && success && !success.hidden) {
+      modalForm.reset();
+      success.hidden = true;
+    }
+
+    connectModal._opener = opener;
+    if (!connectModal.open) {
+      connectModal.showModal();
+    }
+    return true;
+  }
+
+  if (connectModal) {
+    connectModal.addEventListener("click", function (event) {
+      if (event.target === connectModal) {
+        connectModal.close();
+      }
+    });
+
+    var closeConnect = connectModal.querySelector("[data-connect-close]");
+    if (closeConnect) {
+      closeConnect.addEventListener("click", function () {
+        connectModal.close();
+      });
+    }
+
+    connectModal.addEventListener("close", function () {
+      if (connectModal._opener && connectModal._opener.focus) {
+        connectModal._opener.focus();
+      }
+    });
+  }
+
   document.addEventListener("click", function (event) {
+    var connectOpener = event.target.closest("[data-connect-open]");
+
+    if (connectOpener && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && openConnectModal(connectOpener)) {
+      event.preventDefault();
+      setMenu(false);
+      return;
+    }
+
     var link = event.target.closest('a[href^="#"]');
 
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
@@ -173,18 +222,15 @@
     var slides = track.querySelectorAll(".carousel-card");
     var dots = carousel.querySelectorAll(".carousel-dot");
 
+    var hoverPaused = false;
+    var autoTimer = 0;
+    var drag = { active: false, startX: 0, scrollLeft: 0, moved: false };
+
     function slideStep() {
-      var card = slides[0];
-      if (!card) {
-        return track.clientWidth;
-      }
-      var styles = window.getComputedStyle(track);
-      var gap = parseFloat(styles.columnGap || styles.gap) || 0;
-      return card.getBoundingClientRect().width + gap;
+      return track.clientWidth || 1;
     }
 
-    function updateCarousel() {
-      var max = track.scrollWidth - track.clientWidth;
+    function currentIndex() {
       var index = Math.round(track.scrollLeft / slideStep());
       if (index < 0) {
         index = 0;
@@ -192,8 +238,11 @@
       if (index > slides.length - 1) {
         index = slides.length - 1;
       }
-      prevBtn.disabled = track.scrollLeft <= 4;
-      nextBtn.disabled = track.scrollLeft >= max - 4;
+      return index;
+    }
+
+    function updateCarousel() {
+      var index = currentIndex();
       status.textContent = (index + 1) + " из " + slides.length;
       slides.forEach(function (slide, slideIndex) {
         slide.classList.toggle("is-active", slideIndex === index);
@@ -209,32 +258,56 @@
       });
     }
 
-    function moveCarousel(direction) {
-      track.scrollBy({
-        left: direction * slideStep(),
+    function goTo(index) {
+      var count = slides.length;
+      var next = ((index % count) + count) % count;
+      track.scrollTo({
+        left: next * slideStep(),
         behavior: reduceMotion.matches ? "auto" : "smooth"
       });
     }
 
+    function stopAuto() {
+      window.clearInterval(autoTimer);
+      autoTimer = 0;
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (reduceMotion.matches || hoverPaused || drag.active || slides.length < 2) {
+        return;
+      }
+      autoTimer = window.setInterval(function () {
+        goTo(currentIndex() + 1);
+      }, 3000);
+    }
+
     prevBtn.addEventListener("click", function () {
-      moveCarousel(-1);
+      goTo(currentIndex() - 1);
+      startAuto();
     });
     nextBtn.addEventListener("click", function () {
-      moveCarousel(1);
+      goTo(currentIndex() + 1);
+      startAuto();
     });
     dots.forEach(function (dot, dotIndex) {
       dot.addEventListener("click", function () {
-        track.scrollTo({
-          left: dotIndex * slideStep(),
-          behavior: reduceMotion.matches ? "auto" : "smooth"
-        });
+        goTo(dotIndex);
+        startAuto();
       });
     });
     track.addEventListener("scroll", updateCarousel, { passive: true });
     window.addEventListener("resize", updateCarousel);
+    carousel.addEventListener("mouseenter", function () {
+      hoverPaused = true;
+      stopAuto();
+    });
+    carousel.addEventListener("mouseleave", function () {
+      hoverPaused = false;
+      startAuto();
+    });
     updateCarousel();
-
-    var drag = { active: false, startX: 0, scrollLeft: 0, moved: false };
+    startAuto();
 
     track.querySelectorAll("img").forEach(function (img) {
       img.draggable = false;
@@ -248,6 +321,7 @@
       drag.moved = false;
       drag.startX = event.clientX;
       drag.scrollLeft = track.scrollLeft;
+      stopAuto();
       track.classList.add("is-dragging");
       track.setPointerCapture(event.pointerId);
     });
@@ -270,6 +344,7 @@
       drag.active = false;
       track.classList.remove("is-dragging");
       if (!drag.moved) {
+        startAuto();
         return;
       }
       var index = Math.round(track.scrollLeft / slideStep());
@@ -283,18 +358,19 @@
         left: index * slideStep(),
         behavior: reduceMotion.matches ? "auto" : "smooth"
       });
+      startAuto();
     }
 
     track.addEventListener("pointerup", endDrag);
     track.addEventListener("pointercancel", endDrag);
   }
 
-  if (form) {
-    form.addEventListener("submit", function (event) {
+  document.querySelectorAll("[data-connect-form]").forEach(function (connectForm) {
+    connectForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
-      var success = document.querySelector("#form-success");
-      form.reset();
+      var success = connectForm.querySelector(".form-success");
+      connectForm.reset();
 
       if (!success) {
         return;
@@ -303,5 +379,5 @@
       success.hidden = false;
       success.focus();
     });
-  }
+  });
 })();
